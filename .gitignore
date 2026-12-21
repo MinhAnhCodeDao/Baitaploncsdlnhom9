@@ -1,0 +1,7 @@
+# Khong bao gio push mat khau that va file build tam len GitHub
+db.cnf
+*.exe
+*.dll
+*.o
+*.obj
+*.log
