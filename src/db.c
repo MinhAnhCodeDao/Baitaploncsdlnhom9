@@ -47,7 +47,7 @@ MYSQL *connect_db(const char *cnf_path) {
     fclose(check);
 
     if (!read_db_name_from_cnf(cnf_path, db_name, sizeof(db_name))) {
-        printf("LOI: Thieu dong 'database=university_large' trong '%s'.\n", cnf_path);
+        printf("LOI: Thieu dong 'database=<ten_csdl>' trong '%s'.\n", cnf_path);
         return NULL;
     }
 
@@ -346,4 +346,61 @@ int db_get_instructor_load_and_quota(MYSQL *conn,
     mysql_stmt_free_result(stmt);
     mysql_stmt_close(stmt);
     return ok;
+}
+
+int db_insert_assignment_log(MYSQL *conn,
+                             const char *course_id, const char *sec_id,
+                             const char *semester, int year,
+                             const char *old_instructor_id,
+                             const char *new_instructor_id,
+                             const char *action_type,
+                             const char *note) {
+    const char *sql =
+        "INSERT INTO teaching_assignment_log "
+        "(course_id, sec_id, semester, year, old_instructor_id, new_instructor_id, action_type, note) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    MYSQL_STMT *stmt = mysql_stmt_init(conn);
+    if (!stmt || mysql_stmt_prepare(stmt, sql, (unsigned long)strlen(sql)) != 0) {
+        if (stmt) mysql_stmt_close(stmt);
+        return -1;
+    }
+
+    unsigned long l_cid = (unsigned long)strlen(course_id);
+    unsigned long l_sid = (unsigned long)strlen(sec_id);
+    unsigned long l_sem = (unsigned long)strlen(semester);
+    unsigned long l_act = (unsigned long)strlen(action_type);
+
+    bool old_is_null = (!old_instructor_id || old_instructor_id[0] == '\0');
+    bool new_is_null = (!new_instructor_id || new_instructor_id[0] == '\0');
+    bool note_is_null = (!note || note[0] == '\0');
+
+    unsigned long l_old = old_is_null ? 0 : (unsigned long)strlen(old_instructor_id);
+    unsigned long l_new = new_is_null ? 0 : (unsigned long)strlen(new_instructor_id);
+    unsigned long l_note = note_is_null ? 0 : (unsigned long)strlen(note);
+    int yr = year;
+
+    MYSQL_BIND p[8];
+    memset(p, 0, sizeof(p));
+    p[0].buffer_type = MYSQL_TYPE_STRING; p[0].buffer = (void *)course_id;   p[0].buffer_length = l_cid; p[0].length = &l_cid;
+    p[1].buffer_type = MYSQL_TYPE_STRING; p[1].buffer = (void *)sec_id;      p[1].buffer_length = l_sid; p[1].length = &l_sid;
+    p[2].buffer_type = MYSQL_TYPE_STRING; p[2].buffer = (void *)semester;    p[2].buffer_length = l_sem; p[2].length = &l_sem;
+    p[3].buffer_type = MYSQL_TYPE_LONG;   p[3].buffer = &yr;
+
+    p[4].buffer_type = MYSQL_TYPE_STRING; p[4].is_null = &old_is_null;
+    p[4].buffer = old_is_null ? NULL : (void *)old_instructor_id;
+    p[4].buffer_length = l_old; p[4].length = &l_old;
+
+    p[5].buffer_type = MYSQL_TYPE_STRING; p[5].is_null = &new_is_null;
+    p[5].buffer = new_is_null ? NULL : (void *)new_instructor_id;
+    p[5].buffer_length = l_new; p[5].length = &l_new;
+
+    p[6].buffer_type = MYSQL_TYPE_STRING; p[6].buffer = (void *)action_type; p[6].buffer_length = l_act; p[6].length = &l_act;
+
+    p[7].buffer_type = MYSQL_TYPE_STRING; p[7].is_null = &note_is_null;
+    p[7].buffer = note_is_null ? NULL : (void *)note;
+    p[7].buffer_length = l_note; p[7].length = &l_note;
+
+    int rc = (mysql_stmt_bind_param(stmt, p) == 0 && mysql_stmt_execute(stmt) == 0) ? 1 : -1;
+    mysql_stmt_close(stmt);
+    return rc;
 }

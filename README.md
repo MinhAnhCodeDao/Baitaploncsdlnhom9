@@ -1,6 +1,6 @@
 # BTL Cơ sở Dữ liệu – Nhóm 9: Quản lý Phân công Giảng viên
 
-Ứng dụng console viết bằng **C (C11)** kết nối **MySQL 8.x** thông qua **MySQL C API (`libmysql`)**, xây dựng trên nền CSDL `university_large` và mở rộng thêm bảng `teaching_quota`.
+Ứng dụng console viết bằng **C (C11)** kết nối **MySQL 8.x** thông qua **MySQL C API (`libmysql`)**, sử dụng dữ liệu nền **University Large** nạp vào schema riêng **`university_btl_nhom09`** (không sửa trực tiếp schema tham chiếu `university_large`) và mở rộng thêm bảng `teaching_quota`.
 
 ## 1. Phân công 4 thành viên
 
@@ -25,17 +25,17 @@
    ```cmd
    set "MYSQL=C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"
    "%MYSQL%" -u root -p --default-character-set=utf8mb4 < sql\01_create_database.sql
-   "%MYSQL%" -u root -p --default-character-set=utf8mb4 university_large < sql\02_DDL.sql
-   "%MYSQL%" -u root -p --default-character-set=utf8mb4 university_large < sql\03_largeRelationsInsertFile.sql
-   "%MYSQL%" -u root -p --default-character-set=utf8mb4 university_large < sql\04_extra_schema.sql
-   "%MYSQL%" -u root -p --default-character-set=utf8mb4 university_large < sql\05_extra_data.sql
-   "%MYSQL%" -u root -p --default-character-set=utf8mb4 university_large < sql\06_test.sql
+   "%MYSQL%" -u root -p --default-character-set=utf8mb4 university_btl_nhom09 < sql\02_DDL.sql
+   "%MYSQL%" -u root -p --default-character-set=utf8mb4 university_btl_nhom09 < sql\03_largeRelationsInsertFile.sql
+   "%MYSQL%" -u root -p --default-character-set=utf8mb4 university_btl_nhom09 < sql\04_extra_schema.sql
+   "%MYSQL%" -u root -p --default-character-set=utf8mb4 university_btl_nhom09 < sql\05_extra_data.sql
+   "%MYSQL%" -u root -p --default-character-set=utf8mb4 university_btl_nhom09 < sql\06_test.sql
    ```
 
 ## 3. Cấu hình kết nối (không hardcode mật khẩu)
 
 1. Sao chép `db.cnf.example` thành `db.cnf` đặt cạnh tệp `btl_nhom9.exe`.
-2. Điền thông tin `host`, `port`, `user`, `password`, `database=university_large`.
+2. Điền thông tin `host`, `port`, `user`, `password`, `database=university_btl_nhom09`.
 3. **Không commit hoặc nộp tệp `db.cnf` thật**; gói nộp chỉ giữ `db.cnf.example`.
 
 ## 4. Biên dịch và chạy trên Windows 11

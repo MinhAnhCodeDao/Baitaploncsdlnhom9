@@ -42,4 +42,13 @@ int db_get_instructor_load_and_quota(MYSQL *conn,
                                      int *out_sections, int *out_credits,
                                      int *out_max_sections, int *out_max_credits);
 
+/* Ghi lich su phan cong/doi/huy vao teaching_assignment_log (1: OK, -1: loi). */
+int db_insert_assignment_log(MYSQL *conn,
+                             const char *course_id, const char *sec_id,
+                             const char *semester, int year,
+                             const char *old_instructor_id,
+                             const char *new_instructor_id,
+                             const char *action_type,
+                             const char *note);
+
 #endif

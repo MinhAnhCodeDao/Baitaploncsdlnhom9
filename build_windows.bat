@@ -29,6 +29,12 @@ if not exist "libmysql.dll" (
     copy /Y "%MYSQL_DIR%\lib\libmysql.dll" ".\libmysql.dll" >nul
     echo Da copy libmysql.dll vao thu muc goc.
 )
+if not exist "libssl-3-x64.dll" (
+    if exist "%MYSQL_DIR%\bin\libssl-3-x64.dll" copy /Y "%MYSQL_DIR%\bin\libssl-3-x64.dll" ".\libssl-3-x64.dll" >nul
+)
+if not exist "libcrypto-3-x64.dll" (
+    if exist "%MYSQL_DIR%\bin\libcrypto-3-x64.dll" copy /Y "%MYSQL_DIR%\bin\libcrypto-3-x64.dll" ".\libcrypto-3-x64.dll" >nul
+)
 
 if not exist "db.cnf" (
     echo [LUU Y] Chua co file db.cnf! Hay copy db.cnf.example thanh db.cnf va dien mat khau MySQL.

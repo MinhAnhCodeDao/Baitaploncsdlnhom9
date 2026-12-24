@@ -67,7 +67,7 @@ void task1_unassigned_sections(MYSQL *conn) {
     r[5].buffer_type = MYSQL_TYPE_STRING; r[5].buffer = bldg;  r[5].buffer_length = sizeof(bldg);  r[5].length = &rl[5]; r[5].is_null = &is_null[5];
     r[6].buffer_type = MYSQL_TYPE_STRING; r[6].buffer = room;  r[6].buffer_length = sizeof(room);  r[6].length = &rl[6]; r[6].is_null = &is_null[6];
     r[7].buffer_type = MYSQL_TYPE_STRING; r[7].buffer = slot;  r[7].buffer_length = sizeof(slot);  r[7].length = &rl[7]; r[7].is_null = &is_null[7];
-   
+
     if (mysql_stmt_bind_result(stmt, r) != 0 || mysql_stmt_store_result(stmt) != 0) {
         printf("Loi doc ket qua: %s\n", mysql_stmt_error(stmt));
         mysql_stmt_close(stmt);
@@ -138,11 +138,14 @@ void task2_assign_instructor(MYSQL *conn) {
         }
     }
 
+    mysql_autocommit(conn, 0);
     const char *sql = "INSERT INTO teaches (ID, course_id, sec_id, semester, year) VALUES (?, ?, ?, ?, ?)";
     MYSQL_STMT *stmt = mysql_stmt_init(conn);
     if (!stmt || mysql_stmt_prepare(stmt, sql, (unsigned long)strlen(sql)) != 0) {
         printf("Loi prepare: %s\n", stmt ? mysql_stmt_error(stmt) : mysql_error(conn));
         if (stmt) mysql_stmt_close(stmt);
+        mysql_rollback(conn);
+        mysql_autocommit(conn, 1);
         return;
     }
 
@@ -158,12 +161,16 @@ void task2_assign_instructor(MYSQL *conn) {
     p[3].buffer_type = MYSQL_TYPE_STRING; p[3].buffer = semester; p[3].buffer_length = sizeof(semester); p[3].length = &l_sem;
     p[4].buffer_type = MYSQL_TYPE_LONG;   p[4].buffer = &year;
 
-    if (mysql_stmt_bind_param(stmt, p) != 0 || mysql_stmt_execute(stmt) != 0) {
-        printf("Loi phan cong: %s\n", mysql_stmt_error(stmt));
-    } else {
-        printf("THANH CONG: Da phan cong GV %s (%s) day lop %s-%s (%s %d).\n",
+    if (mysql_stmt_bind_param(stmt, p) == 0 && mysql_stmt_execute(stmt) == 0 &&
+        db_insert_assignment_log(conn, cid, sid, semester, year, NULL, inst_id, "ASSIGN", "Phan cong moi") == 1) {
+        mysql_commit(conn);
+        printf("THANH CONG: Da phan cong GV %s (%s) day lop %s-%s (%s %d) va ghi log.\n",
                name, inst_id, cid, sid, semester, year);
+    } else {
+        mysql_rollback(conn);
+        printf("Loi phan cong (da rollback): %s\n", mysql_stmt_error(stmt));
     }
 
     mysql_stmt_close(stmt);
+    mysql_autocommit(conn, 1);
 }

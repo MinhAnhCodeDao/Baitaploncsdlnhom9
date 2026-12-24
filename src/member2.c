@@ -133,10 +133,13 @@ void task4_update_or_delete_assignment(MYSQL *conn) {
             printf("Da giu nguyen du lieu.\n");
             return;
         }
+        mysql_autocommit(conn, 0);
         const char *sql = "DELETE FROM teaches WHERE ID = ? AND course_id = ? AND sec_id = ? AND semester = ? AND year = ?";
         MYSQL_STMT *stmt = mysql_stmt_init(conn);
         if (!stmt || mysql_stmt_prepare(stmt, sql, (unsigned long)strlen(sql)) != 0) {
             if (stmt) mysql_stmt_close(stmt);
+            mysql_rollback(conn);
+            mysql_autocommit(conn, 1);
             return;
         }
         unsigned long l1 = (unsigned long)strlen(old_id), l2 = (unsigned long)strlen(cid), l3 = (unsigned long)strlen(sid), l4 = (unsigned long)strlen(semester);
@@ -148,12 +151,16 @@ void task4_update_or_delete_assignment(MYSQL *conn) {
         p[3].buffer_type = MYSQL_TYPE_STRING; p[3].buffer = semester; p[3].buffer_length = sizeof(semester); p[3].length = &l4;
         p[4].buffer_type = MYSQL_TYPE_LONG;   p[4].buffer = &year;
 
-        if (mysql_stmt_bind_param(stmt, p) == 0 && mysql_stmt_execute(stmt) == 0) {
-            printf("THANH CONG: Da huy phan cong (%llu dong).\n", (unsigned long long)mysql_stmt_affected_rows(stmt));
+        if (mysql_stmt_bind_param(stmt, p) == 0 && mysql_stmt_execute(stmt) == 0 &&
+            db_insert_assignment_log(conn, cid, sid, semester, year, old_id, NULL, "REMOVE", "Huy phan cong") == 1) {
+            mysql_commit(conn);
+            printf("THANH CONG: Da huy phan cong (%llu dong) va ghi log.\n", (unsigned long long)mysql_stmt_affected_rows(stmt));
         } else {
-            printf("Loi huy phan cong: %s\n", mysql_stmt_error(stmt));
+            mysql_rollback(conn);
+            printf("Loi huy phan cong (da rollback): %s\n", mysql_stmt_error(stmt));
         }
         mysql_stmt_close(stmt);
+        mysql_autocommit(conn, 1);
         return;
     }
 
@@ -202,9 +209,10 @@ void task4_update_or_delete_assignment(MYSQL *conn) {
     p[4].buffer_type = MYSQL_TYPE_STRING; p[4].buffer = semester; p[4].buffer_length = sizeof(semester); p[4].length = &l4;
     p[5].buffer_type = MYSQL_TYPE_LONG;   p[5].buffer = &year;
 
-    if (mysql_stmt_bind_param(stmt, p) == 0 && mysql_stmt_execute(stmt) == 0) {
+    if (mysql_stmt_bind_param(stmt, p) == 0 && mysql_stmt_execute(stmt) == 0 &&
+        db_insert_assignment_log(conn, cid, sid, semester, year, old_id, new_id, "REPLACE", "Doi giang vien") == 1) {
         mysql_commit(conn);
-        printf("THANH CONG: Da doi sang GV %s (%s).\n", new_name, new_id);
+        printf("THANH CONG: Da doi sang GV %s (%s) va ghi log.\n", new_name, new_id);
     } else {
         mysql_rollback(conn);
         printf("Loi cap nhat (da rollback): %s\n", mysql_stmt_error(stmt));
