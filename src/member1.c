@@ -120,10 +120,18 @@ void task2_assign_instructor(MYSQL *conn) {
     }
 
     char clash_c[32], clash_s[32];
-    if (db_has_time_conflict(conn, inst_id, semester, year, slot, clash_c, sizeof(clash_c), clash_s, sizeof(clash_s)) == 1) {
+    enum ScheduleStatus status = db_check_schedule(conn, inst_id, semester, year, slot, clash_c, sizeof(clash_c), clash_s, sizeof(clash_s));
+    if (status == SCHEDULE_ERROR) {
+        printf("Loi kiem tra lich day. Da dung thao tac.\n");
+        return;
+    }
+    if (status == SCHEDULE_CONFLICT) {
         printf("TU CHOI: Trung lich khung gio '%s' voi lop %s-%s trong ky %s %d!\n",
                slot, clash_c, clash_s, semester, year);
         return;
+    }
+    if (status == SCHEDULE_UNKNOWN) {
+        printf("CANH BAO: Thieu du lieu time_slot, chua the kiem tra day du lich day cua GV.\n");
     }
 
     int cur_sec = 0, cur_cred = 0, max_sec = 3, max_cred = 9;

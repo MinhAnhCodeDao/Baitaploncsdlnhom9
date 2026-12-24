@@ -56,10 +56,16 @@
 | Menu | Ca kiểm thử hợp lệ | Ca kiểm thử lỗi / biên |
 | :--- | :--- | :--- |
 | 1 | Học kỳ có nhiều lớp (kiểm tra bằng `06_test.sql`) | `year = 1999` (không có dữ liệu), nhập chữ vào năm |
-| 2 | Phân công GV trống lịch vào lớp chưa có GV | GV không tồn tại, trùng `time_slot_id`, trùng khóa |
+| 2 | Phân công GV trống lịch vào lớp chưa có GV | GV không tồn tại, trùng giờ cùng ngày (kể cả khác `time_slot_id`), trùng khóa |
 | 3 | Tìm theo `ID` hoặc một phần tên GV | GV không tồn tại hoặc không có lịch dạy |
 | 4 | Đổi sang GV trống lịch / Hủy phân công có xác nhận `Y` | Đổi sang GV trùng giờ, chọn `N` khi hủy |
 | 5 | Thống kê toàn trường / lọc theo 1 khoa / chỉ xem quá tải | Học kỳ không có dữ liệu |
 | 6 | Giảm định mức 1 GV xuống `1 lớp / 3 TC` rồi kiểm tra Menu 5 | Nhập `max_sections = 0`, GV không tồn tại |
 | 7 | Gợi ý GV cho 1 lớp chưa phân công (lấy từ Menu 1) | Lớp không tồn tại, `top_n <= 0` |
 | 8 | Đối chiếu tổng `lop_chua_phan_cong` khớp với Menu 1 | Học kỳ trống (các khoa vẫn hiện số `0`) |
+
+### Kiểm thử trùng lịch trên dữ liệu gốc
+
+- **Menu 4** – Chọn đổi giảng viên, nhập lần lượt `6569`, `304`, `1`, `Fall`, `2009`, `43779`. Chương trình phải từ chối và giữ nguyên phân công. GV 43779 dạy lớp 105-1 vào thứ Tư từ 11:00 đến 11:50 (C), trùng với 10:00 đến 12:30 (H) của lớp 304-1.
+- **Menu 7** – Tìm 50 gợi ý cho lớp 304-1, Fall 2009. Danh sách phải loại GV 43779. **Menu 2** cũng phải từ chối khi thử phân công GV này vào cùng lớp.
+- Các buổi khác ngày hoặc nối tiếp nhau không bị coi là trùng. Khi thiếu chi tiết giờ học, menu 2 và 4 cảnh báo nhưng vẫn cho phép thao tác nếu chưa phát hiện trùng. Menu 7 đánh dấu các trường hợp cần kiểm tra và ưu tiên người có lịch xác định. Hai mã khung giờ giống nhau và khác rỗng vẫn bị coi là trùng ngay cả khi thiếu bản ghi trong `time_slot`.

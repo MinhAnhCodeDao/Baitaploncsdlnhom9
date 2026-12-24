@@ -21,8 +21,47 @@ int db_get_section_info(MYSQL *conn,
                         int *out_credits,
                         char *out_slot, size_t slot_sz);
 
-/* Kiem tra GV co bi trung time_slot_id trong cung hoc ky/nam (1: co trung, 0: khong, -1: loi). */
-int db_has_time_conflict(MYSQL *conn,
+/* Dung chung cho menu 2, 4, 7. Tham so: slot, slot, hoc ky, nam.
+   Moi lop chi sinh mot dong du hoc nhieu ngay. Hai tiet noi tiep khong trung.
+   Ma slot giong nhau van bi chan ke ca khi thieu chi tiet trong time_slot. */
+#define DB_SCHEDULE_SQL \
+    "WITH requested AS ( " \
+    "    SELECT * FROM time_slot WHERE time_slot_id = ? " \
+    "), schedule_check AS ( " \
+    "    SELECT i.ID, t.course_id, t.sec_id, " \
+    "           CASE " \
+    "             WHEN s.time_slot_id = NULLIF(?, '') OR EXISTS ( " \
+    "                 SELECT 1 FROM time_slot cur " \
+    "                 JOIN requested req ON req.day = cur.day " \
+    "                 WHERE cur.time_slot_id = s.time_slot_id " \
+    "                   AND cur.start_hr * 60 + cur.start_min < req.end_hr * 60 + req.end_min " \
+    "                   AND req.start_hr * 60 + req.start_min < cur.end_hr * 60 + cur.end_min " \
+    "             ) THEN 2 " \
+    "             WHEN NOT EXISTS (SELECT 1 FROM requested) " \
+    "               OR EXISTS (SELECT 1 FROM requested WHERE end_hr IS NULL OR end_min IS NULL) " \
+    "               OR (t.ID IS NOT NULL AND NOT EXISTS ( " \
+    "                   SELECT 1 FROM time_slot cur WHERE cur.time_slot_id = s.time_slot_id " \
+    "               )) " \
+    "               OR EXISTS (SELECT 1 FROM time_slot cur WHERE cur.time_slot_id = s.time_slot_id " \
+    "                          AND (cur.end_hr IS NULL OR cur.end_min IS NULL)) " \
+    "             THEN 1 " \
+    "             ELSE 0 " \
+    "           END AS slot_status " \
+    "    FROM instructor i " \
+    "    LEFT JOIN teaches t ON t.ID = i.ID AND t.semester = ? AND t.year = ? " \
+    "    LEFT JOIN section s ON s.course_id = t.course_id AND s.sec_id = t.sec_id " \
+    "                       AND s.semester = t.semester AND s.year = t.year " \
+    ") "
+
+/* MAX(slot_status) uu tien trung lich, sau do den thieu du lieu. */
+enum ScheduleStatus {
+    SCHEDULE_ERROR = -1,
+    SCHEDULE_FREE = 0,
+    SCHEDULE_UNKNOWN = 1,
+    SCHEDULE_CONFLICT = 2
+};
+
+enum ScheduleStatus db_check_schedule(MYSQL *conn,
                          const char *instructor_id,
                          const char *semester, int year,
                          const char *time_slot_id,

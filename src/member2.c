@@ -184,9 +184,17 @@ void task4_update_or_delete_assignment(MYSQL *conn) {
     }
 
     char clash_c[32], clash_s[32];
-    if (db_has_time_conflict(conn, new_id, semester, year, slot, clash_c, sizeof(clash_c), clash_s, sizeof(clash_s)) == 1) {
+    enum ScheduleStatus status = db_check_schedule(conn, new_id, semester, year, slot, clash_c, sizeof(clash_c), clash_s, sizeof(clash_s));
+    if (status == SCHEDULE_ERROR) {
+        printf("Loi kiem tra lich day. Da dung thao tac.\n");
+        return;
+    }
+    if (status == SCHEDULE_CONFLICT) {
         printf("TU CHOI: GV moi bi trung lich khung gio '%s' voi lop %s-%s!\n", slot, clash_c, clash_s);
         return;
+    }
+    if (status == SCHEDULE_UNKNOWN) {
+        printf("CANH BAO: Thieu du lieu time_slot, chua the kiem tra day du lich day cua GV.\n");
     }
 
     mysql_autocommit(conn, 0);

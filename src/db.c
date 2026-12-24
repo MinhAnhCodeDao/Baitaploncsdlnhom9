@@ -183,25 +183,21 @@ int db_get_section_info(MYSQL *conn,
     return found;
 }
 
-int db_has_time_conflict(MYSQL *conn,
+enum ScheduleStatus db_check_schedule(MYSQL *conn,
                          const char *instructor_id,
                          const char *semester, int year,
                          const char *time_slot_id,
                          char *out_course, size_t c_sz,
                          char *out_sec, size_t s_sz) {
-    if (!time_slot_id || time_slot_id[0] == '\0') return 0;
+    if (!time_slot_id) time_slot_id = "";
 
-    const char *sql =
-        "SELECT t.course_id, t.sec_id "
-        "FROM teaches t "
-        "JOIN section s ON t.course_id = s.course_id AND t.sec_id = s.sec_id "
-        "              AND t.semester = s.semester AND t.year = s.year "
-        "WHERE t.ID = ? AND t.semester = ? AND t.year = ? AND s.time_slot_id = ? "
-        "LIMIT 1";
+    const char *sql = DB_SCHEDULE_SQL
+        "SELECT course_id, sec_id, slot_status FROM schedule_check "
+        "WHERE ID = ? ORDER BY slot_status DESC LIMIT 1";
     MYSQL_STMT *stmt = mysql_stmt_init(conn);
     if (!stmt || mysql_stmt_prepare(stmt, sql, (unsigned long)strlen(sql)) != 0) {
         if (stmt) mysql_stmt_close(stmt);
-        return -1;
+        return SCHEDULE_ERROR;
     }
 
     unsigned long l_id = (unsigned long)strlen(instructor_id);
@@ -209,40 +205,43 @@ int db_has_time_conflict(MYSQL *conn,
     unsigned long l_slot = (unsigned long)strlen(time_slot_id);
     int yr = year;
 
-    MYSQL_BIND p[4];
+    MYSQL_BIND p[5];
     memset(p, 0, sizeof(p));
-    p[0].buffer_type = MYSQL_TYPE_STRING; p[0].buffer = (void *)instructor_id; p[0].buffer_length = l_id;   p[0].length = &l_id;
-    p[1].buffer_type = MYSQL_TYPE_STRING; p[1].buffer = (void *)semester;      p[1].buffer_length = l_sem;  p[1].length = &l_sem;
-    p[2].buffer_type = MYSQL_TYPE_LONG;   p[2].buffer = &yr;
-    p[3].buffer_type = MYSQL_TYPE_STRING; p[3].buffer = (void *)time_slot_id;  p[3].buffer_length = l_slot; p[3].length = &l_slot;
+    p[0].buffer_type = MYSQL_TYPE_STRING; p[0].buffer = (void *)time_slot_id;  p[0].buffer_length = l_slot; p[0].length = &l_slot;
+    p[1] = p[0];
+    p[2].buffer_type = MYSQL_TYPE_STRING; p[2].buffer = (void *)semester;      p[2].buffer_length = l_sem;  p[2].length = &l_sem;
+    p[3].buffer_type = MYSQL_TYPE_LONG;   p[3].buffer = &yr;
+    p[4].buffer_type = MYSQL_TYPE_STRING; p[4].buffer = (void *)instructor_id; p[4].buffer_length = l_id;   p[4].length = &l_id;
 
     if (mysql_stmt_bind_param(stmt, p) != 0 || mysql_stmt_execute(stmt) != 0) {
         mysql_stmt_close(stmt);
-        return -1;
+        return SCHEDULE_ERROR;
     }
 
     char cid[32] = {0}, sid[32] = {0};
     unsigned long rl[2] = {0};
     bool is_null[2] = {0};
-    MYSQL_BIND r[2];
+    int status = SCHEDULE_ERROR;
+    MYSQL_BIND r[3];
     memset(r, 0, sizeof(r));
     r[0].buffer_type = MYSQL_TYPE_STRING; r[0].buffer = cid; r[0].buffer_length = sizeof(cid); r[0].length = &rl[0]; r[0].is_null = &is_null[0];
     r[1].buffer_type = MYSQL_TYPE_STRING; r[1].buffer = sid; r[1].buffer_length = sizeof(sid); r[1].length = &rl[1]; r[1].is_null = &is_null[1];
+    r[2].buffer_type = MYSQL_TYPE_LONG;   r[2].buffer = &status;
 
     if (mysql_stmt_bind_result(stmt, r) != 0 || mysql_stmt_store_result(stmt) != 0) {
         mysql_stmt_close(stmt);
-        return -1;
+        return SCHEDULE_ERROR;
     }
 
-    int conflict = (mysql_stmt_fetch(stmt) == 0) ? 1 : 0;
-    if (conflict) {
+    if (mysql_stmt_fetch(stmt) != 0) status = SCHEDULE_ERROR;
+    if (status == SCHEDULE_CONFLICT) {
         if (out_course && c_sz > 0) { strncpy(out_course, cid, c_sz - 1); out_course[c_sz - 1] = '\0'; }
         if (out_sec && s_sz > 0)    { strncpy(out_sec, sid, s_sz - 1);    out_sec[s_sz - 1] = '\0'; }
     }
 
     mysql_stmt_free_result(stmt);
     mysql_stmt_close(stmt);
-    return conflict;
+    return status;
 }
 
 int db_teaches_exists(MYSQL *conn,

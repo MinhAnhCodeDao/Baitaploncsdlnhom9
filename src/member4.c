@@ -32,25 +32,19 @@ void task7_suggest_instructors(MYSQL *conn) {
     printf("\nLop can goi y: %s-%s (%s) | Khoa: %s | %d TC | Slot: %s\n",
            cid, sid, title, c_dept, credits, slot[0] ? slot : "N/A");
 
-    const char *sql =
+    const char *sql = DB_SCHEDULE_SQL
         "SELECT i.ID, i.name, COALESCE(i.dept_name, ''), "
         "       COUNT(t.course_id), COALESCE(SUM(c2.credits), 0), "
-        "       COALESCE(q.max_sections, 3), COALESCE(q.max_credits, 9) "
+        "       COALESCE(q.max_sections, 3), COALESCE(q.max_credits, 9), MAX(t.slot_status) "
         "FROM instructor i "
-        "LEFT JOIN teaches t ON i.ID = t.ID AND t.semester = ? AND t.year = ? "
+        "JOIN schedule_check t ON i.ID = t.ID "
         "LEFT JOIN course c2 ON t.course_id = c2.course_id "
         "LEFT JOIN teaching_quota q ON i.ID = q.ID "
-        "WHERE NOT EXISTS ( "
-        "    SELECT 1 FROM teaches t_b "
-        "    JOIN section s_b ON t_b.course_id = s_b.course_id AND t_b.sec_id = s_b.sec_id "
-        "                    AND t_b.semester = s_b.semester AND t_b.year = s_b.year "
-        "    WHERE t_b.ID = i.ID AND t_b.semester = ? AND t_b.year = ? "
-        "      AND ? <> '' AND s_b.time_slot_id = ? "
-        ") "
         "GROUP BY i.ID, i.name, i.dept_name, q.max_sections, q.max_credits "
-        "HAVING (COUNT(t.course_id) + 1) <= COALESCE(q.max_sections, 3) "
+        "HAVING MAX(t.slot_status) < 2 "
+        "   AND (COUNT(t.course_id) + 1) <= COALESCE(q.max_sections, 3) "
         "   AND (COALESCE(SUM(c2.credits), 0) + ?) <= COALESCE(q.max_credits, 9) "
-        "ORDER BY CASE WHEN i.dept_name = ? THEN 0 ELSE 1 END ASC, "
+        "ORDER BY MAX(t.slot_status), CASE WHEN i.dept_name = ? THEN 0 ELSE 1 END ASC, "
         "         COUNT(t.course_id) ASC, i.ID ASC "
         "LIMIT ?";
 
@@ -64,17 +58,15 @@ void task7_suggest_instructors(MYSQL *conn) {
     unsigned long l_sem = (unsigned long)strlen(semester);
     unsigned long l_slot = (unsigned long)strlen(slot);
     unsigned long l_dept = (unsigned long)strlen(c_dept);
-    MYSQL_BIND p[9];
+    MYSQL_BIND p[7];
     memset(p, 0, sizeof(p));
-    p[0].buffer_type = MYSQL_TYPE_STRING; p[0].buffer = semester; p[0].buffer_length = sizeof(semester); p[0].length = &l_sem;
-    p[1].buffer_type = MYSQL_TYPE_LONG;   p[1].buffer = &year;
-    p[2] = p[0];
-    p[3] = p[1];
-    p[4].buffer_type = MYSQL_TYPE_STRING; p[4].buffer = slot;     p[4].buffer_length = sizeof(slot);     p[4].length = &l_slot;
-    p[5] = p[4];
-    p[6].buffer_type = MYSQL_TYPE_LONG;   p[6].buffer = &credits;
-    p[7].buffer_type = MYSQL_TYPE_STRING; p[7].buffer = c_dept;   p[7].buffer_length = sizeof(c_dept);   p[7].length = &l_dept;
-    p[8].buffer_type = MYSQL_TYPE_LONG;   p[8].buffer = &top_n;
+    p[0].buffer_type = MYSQL_TYPE_STRING; p[0].buffer = slot;     p[0].buffer_length = sizeof(slot);     p[0].length = &l_slot;
+    p[1] = p[0];
+    p[2].buffer_type = MYSQL_TYPE_STRING; p[2].buffer = semester; p[2].buffer_length = sizeof(semester); p[2].length = &l_sem;
+    p[3].buffer_type = MYSQL_TYPE_LONG;   p[3].buffer = &year;
+    p[4].buffer_type = MYSQL_TYPE_LONG;   p[4].buffer = &credits;
+    p[5].buffer_type = MYSQL_TYPE_STRING; p[5].buffer = c_dept;   p[5].buffer_length = sizeof(c_dept);   p[5].length = &l_dept;
+    p[6].buffer_type = MYSQL_TYPE_LONG;   p[6].buffer = &top_n;
 
     if (mysql_stmt_bind_param(stmt, p) != 0 || mysql_stmt_execute(stmt) != 0) {
         printf("Loi thuc thi: %s\n", mysql_stmt_error(stmt));
@@ -89,7 +81,8 @@ void task7_suggest_instructors(MYSQL *conn) {
     unsigned long rl[7] = {0};
     bool is_null[7] = {0};
 
-    MYSQL_BIND r[7];
+    int status = SCHEDULE_ERROR;
+    MYSQL_BIND r[8];
     memset(r, 0, sizeof(r));
     r[0].buffer_type = MYSQL_TYPE_STRING;   r[0].buffer = id;     r[0].buffer_length = sizeof(id);   r[0].length = &rl[0]; r[0].is_null = &is_null[0];
     r[1].buffer_type = MYSQL_TYPE_STRING;   r[1].buffer = name;   r[1].buffer_length = sizeof(name); r[1].length = &rl[1]; r[1].is_null = &is_null[1];
@@ -98,6 +91,7 @@ void task7_suggest_instructors(MYSQL *conn) {
     r[4].buffer_type = MYSQL_TYPE_DOUBLE;   r[4].buffer = &tc_ht;                                                          r[4].is_null = &is_null[4];
     r[5].buffer_type = MYSQL_TYPE_LONG;     r[5].buffer = &max_s;                                                          r[5].is_null = &is_null[5];
     r[6].buffer_type = MYSQL_TYPE_LONG;     r[6].buffer = &max_c;                                                          r[6].is_null = &is_null[6];
+    r[7].buffer_type = MYSQL_TYPE_LONG;     r[7].buffer = &status;
 
     if (mysql_stmt_bind_result(stmt, r) != 0 || mysql_stmt_store_result(stmt) != 0) {
         printf("Loi doc ket qua: %s\n", mysql_stmt_error(stmt));
@@ -109,8 +103,9 @@ void task7_suggest_instructors(MYSQL *conn) {
     printf("\n%-7s %-22s %-18s %8s %8s\n", "ID", "Giang vien", "Khoa", "Lop/DM", "TC/DM");
     while (mysql_stmt_fetch(stmt) == 0) {
         count++;
-        printf("%-7s %-22.22s %-18.18s %3lld/%-4d %3.0f/%-4d\n",
-               id, name, dept, lop_ht, max_s, tc_ht, max_c);
+        printf("%-7s %-22.22s %-18.18s %3lld/%-4d %3.0f/%-4d%s\n",
+               id, name, dept, lop_ht, max_s, tc_ht, max_c,
+               status == SCHEDULE_UNKNOWN ? "  [Thieu du lieu lich, can kiem tra]" : "");
     }
 
     if (count == 0) printf("Khong co giang vien nao con trong lich va du dinh muc.\n");
