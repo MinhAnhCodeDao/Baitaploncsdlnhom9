@@ -1,5 +1,0 @@
-Hay copy file largeRelationsInsertFile.sql goc cua giang vien vao thu muc sql/ nay
-va doi ten thanh: 03_largeRelationsInsertFile.sql
-
-TUYET DOI KHONG SUA NOI DUNG FILE GOC.
-Xong co the xoa file nhac nho .txt nay di.

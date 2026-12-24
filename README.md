@@ -11,8 +11,9 @@
 
 ## 2. Tái tạo CSDL trên máy mới (theo đúng thứ tự)
 
-1. Copy 2 tệp gốc của giảng viên vào thư mục `sql/` và đổi tên thành `02_DDL.sql` và `03_largeRelationsInsertFile.sql` (**không chỉnh sửa nội dung**).
-2. Chạy lần lượt:
+1. Thư mục `sql/` đã có đủ 6 tệp, bao gồm cấu trúc và dữ liệu gốc của giảng viên. Chỉ khôi phục trên CSDL mới. Tệp 03 có lệnh xóa dữ liệu trước khi nạp lại.
+2. Chạy tệp 01 để tạo `university_btl_nhom09`. Trong Workbench, chọn CSDL này làm schema mặc định cho từng tệp từ 02 đến 06. Kiểm tra bằng `SELECT DATABASE();` trước khi chạy tệp 03.
+
    ```sql
    sql/01_create_database.sql
    sql/02_DDL.sql
@@ -23,7 +24,7 @@
    ```
    Hoặc trên Windows CMD:
    ```cmd
-   set "MYSQL=C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"
+   set "MYSQL=C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe"
    "%MYSQL%" -u root -p --default-character-set=utf8mb4 < sql\01_create_database.sql
    "%MYSQL%" -u root -p --default-character-set=utf8mb4 university_btl_nhom09 < sql\02_DDL.sql
    "%MYSQL%" -u root -p --default-character-set=utf8mb4 university_btl_nhom09 < sql\03_largeRelationsInsertFile.sql
