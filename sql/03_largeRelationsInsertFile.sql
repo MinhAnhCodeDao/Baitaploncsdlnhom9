@@ -1,4 +1,4 @@
-USE university_large;
+USE university_btl_nhom09;
 delete from prereq;
 delete from time_slot;
 delete from advisor;
