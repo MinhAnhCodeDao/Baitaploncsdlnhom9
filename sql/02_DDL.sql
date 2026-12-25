@@ -1,4 +1,4 @@
-USE university_large;
+USE university_btl_nhom09;
 create table classroom
 	(building		varchar(15),
 	 room_number		varchar(7),
