@@ -7,9 +7,24 @@ db.cnf
 *.o
 *.obj
 *.log
-build/
-bin/
+/build/
+/bin/
 
 # Python cache
 __pycache__/
 *.pyc
+
+# Cong cu phu va ma nguon cu (khong nam trong ban nop)
+/build_windows.bat
+/run_tests.py
+/src/db.h
+/src/ui.c
+/src/ui.h
+/src/member1.c
+/src/member1.h
+/src/member2.c
+/src/member2.h
+/src/member3.c
+/src/member3.h
+/src/member4.c
+/src/member4.h
