@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "group_id": "Nhom09",
-  "assignment_id": "[Mã đề]",
+  "assignment_id": "05",
   "assignment_title": "Quản lý phân công giảng viên",
   "database_schema": "university_btl_nhom09",
   "members": [

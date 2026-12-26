@@ -3,7 +3,7 @@
 
 -- 1. Bang dinh muc giang day (don vi tinh: TREN MOI CAP (semester, year))
 -- Luu y: bang nay chi luu han muc; viec kiem tra/canh bao vuot han muc duoc thuc thi
--- trong ung dung C (Menu 2 - menu2_phan_cong_gv.c) de hien thi thong bao linh hoat cho nguoi dung.
+-- trong ung dung C (Menu 2 - src/assignment.c) de hien thi thong bao linh hoat cho nguoi dung.
 CREATE TABLE IF NOT EXISTS teaching_quota (
     ID VARCHAR(5) NOT NULL,
     max_sections INT NOT NULL DEFAULT 3,

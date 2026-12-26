@@ -1,44 +1,39 @@
 @echo off
-chcp 65001 >nul
-REM Sua duong dan MYSQL_DIR neu may ban cai MySQL ban khac 8.0
-set "MYSQL_DIR=C:\Program Files\MySQL\MySQL Server 8.0"
+setlocal
+cd /d "%~dp0"
 
-if not exist "%MYSQL_DIR%\include\mysql.h" (
-    echo [LOI] Khong tim thay "%MYSQL_DIR%\include\mysql.h"
-    echo Hay sua bien MYSQL_DIR trong build_windows.bat dung voi may ban.
-    pause
-    exit /b 1
-)
+rem Tu tim MySQL Server. Cai o cho khac: set MYSQL_DIR=duong_dan roi chay lai.
+if not defined MYSQL_DIR for /d %%d in ("%ProgramFiles%\MySQL\MySQL Server *") do set "MYSQL_DIR=%%d"
+if not defined MYSQL_DIR goto no_mysql
+if not exist "%MYSQL_DIR%\include\mysql.h" goto no_mysql
+gcc --version >nul 2>nul
+if errorlevel 1 goto no_gcc
 
-echo Dang bien dich btl_nhom9.exe ...
-gcc -std=c11 -Wall -Wextra ^
-    src\main.c src\db.c src\ui.c ^
-    src\member1.c src\member2.c src\member3.c src\member4.c ^
-    -I"%MYSQL_DIR%\include" ^
-    -L"%MYSQL_DIR%\lib" ^
-    -lmysql ^
-    -o btl_nhom9.exe
+echo Dang bien dich btl_nhom9.exe (MySQL: %MYSQL_DIR%) ...
+gcc -std=c11 -Wall -Wextra -Iinclude src\main.c src\db.c src\assignment.c src\quota.c src\report.c -I"%MYSQL_DIR%\include" "%MYSQL_DIR%\lib\libmysql.lib" -o btl_nhom9.exe
+if errorlevel 1 goto build_failed
 
-if errorlevel 1 (
-    echo [LOI] Bien dich that bai!
-    pause
-    exit /b 1
-)
+copy /Y "%MYSQL_DIR%\lib\libmysql.dll" . >nul
+copy /Y "%MYSQL_DIR%\bin\libssl-*.dll" . >nul 2>nul
+copy /Y "%MYSQL_DIR%\bin\libcrypto-*.dll" . >nul 2>nul
 
-if not exist "libmysql.dll" (
-    copy /Y "%MYSQL_DIR%\lib\libmysql.dll" ".\libmysql.dll" >nul
-    echo Da copy libmysql.dll vao thu muc goc.
-)
-if not exist "libssl-3-x64.dll" (
-    if exist "%MYSQL_DIR%\bin\libssl-3-x64.dll" copy /Y "%MYSQL_DIR%\bin\libssl-3-x64.dll" ".\libssl-3-x64.dll" >nul
-)
-if not exist "libcrypto-3-x64.dll" (
-    if exist "%MYSQL_DIR%\bin\libcrypto-3-x64.dll" copy /Y "%MYSQL_DIR%\bin\libcrypto-3-x64.dll" ".\libcrypto-3-x64.dll" >nul
-)
-
-if not exist "db.cnf" (
-    echo [LUU Y] Chua co file db.cnf! Hay copy db.cnf.example thanh db.cnf va dien mat khau MySQL.
-)
-
-echo [THANH CONG] Da tao btl_nhom9.exe! Chay bang lenh: btl_nhom9.exe
+if not exist db.cnf copy db.cnf.example db.cnf >nul
+echo [THANH CONG] Mo db.cnf, dien user/password, roi chay: btl_nhom9.exe
 pause
+exit /b 0
+
+:no_mysql
+echo [LOI] Khong tim thay MySQL Server (thu muc include\mysql.h).
+echo Vi du: set "MYSQL_DIR=C:\Program Files\MySQL\MySQL Server 8.4"
+pause
+exit /b 1
+
+:no_gcc
+echo [LOI] Khong tim thay gcc. Hay them thu muc bin cua w64devkit/MinGW vao PATH.
+pause
+exit /b 1
+
+:build_failed
+echo [LOI] Bien dich that bai.
+pause
+exit /b 1
