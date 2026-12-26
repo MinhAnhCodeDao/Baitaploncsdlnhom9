@@ -1,0 +1,15 @@
+# Cau hinh co so du lieu ca nhan
+db.cnf
+
+# File sinh ra khi bien dich
+*.exe
+*.dll
+*.o
+*.obj
+*.log
+build/
+bin/
+
+# Python cache
+__pycache__/
+*.pyc
