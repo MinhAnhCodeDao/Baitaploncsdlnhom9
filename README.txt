@@ -8,25 +8,26 @@ Thành viên: 202513060 — Lê Minh Hiếu (Trưởng nhóm); 202513043 — Bù
 Phiên bản: chờ thành viên xác nhận phân công/kiểm chứng cá nhân
 
 2. MÔI TRƯỜNG
-Đã biên dịch và kiểm thử trên Linux bằng GCC, MySQL Server và MySQL C API 8.0.46. Chưa kiểm thử trên Windows.
+Windows 10/11, MySQL Server 8.0 hoặc 8.4, gcc (w64devkit/MinGW-w64, thư mục bin nằm trong PATH).
+Đã kiểm thử đầy đủ trên Linux (GCC, MySQL 8.0.46). Bản Windows được build bằng w64devkit 2.11.0 + thư viện MySQL 8.4.2 và chạy thử dưới Wine; chưa kiểm thử trên Windows thật.
 
 3. TẠO LẠI CƠ SỞ DỮ LIỆU
-Chạy trong cùng một phiên mysql hoặc Workbench, thay đường dẫn thật:
-SOURCE D:/BTL_Nhom09/sql/01_create_database.sql;
-SOURCE D:/BTL_Nhom09/sql/02_DDL.sql;
-SOURCE D:/BTL_Nhom09/sql/03_largeRelationsInsertFile.sql;
-SOURCE D:/BTL_Nhom09/sql/04_extra_schema.sql;
-SOURCE D:/BTL_Nhom09/sql/05_extra_data.sql;
-SOURCE D:/BTL_Nhom09/sql/06_test.sql;
+Mở cmd tại thư mục bài, gõ: mysql -u root -p --default-character-set=utf8mb4
+Trong dấu nhắc mysql, chạy lần lượt:
+SOURCE sql/01_create_database.sql
+SOURCE sql/02_DDL.sql
+SOURCE sql/03_largeRelationsInsertFile.sql
+SOURCE sql/04_extra_schema.sql
+SOURCE sql/05_extra_data.sql
+SOURCE sql/06_test.sql
+(Nếu cmd không nhận lệnh mysql: mở "MySQL Command Line Client" và dùng đường dẫn đầy đủ, ví dụ SOURCE D:/BTL_Nhom09/sql/01_create_database.sql)
 02 và 03 là bản nguồn của học phần. Muốn tạo lại từ đầu: sao lưu nếu cần, DROP DATABASE university_btl_nhom09; rồi chạy 01–06.
 
 4. BUILD VÀ CHẠY CHƯƠNG TRÌNH C
-Sao chép db.cnf.example thành db.cnf, điền user/password/host/port.
-Linux/WSL: make; /tmp/btl-nhom09/btl_nhom9 db.cnf
-Windows (cmd, tại thư mục bài, sửa đường dẫn MySQL theo máy):
-gcc -std=c11 -Wall -Wextra -Iinclude src\main.c src\db.c src\assignment.c src\quota.c src\report.c -I"C:\Program Files\MySQL\MySQL Server 8.0\include" -L"C:\Program Files\MySQL\MySQL Server 8.0\lib" -lmysql -o btl_nhom9.exe
-copy "C:\Program Files\MySQL\MySQL Server 8.0\lib\libmysql.dll" .
-btl_nhom9.exe db.cnf
+a) Chạy build_windows.bat (bấm đúp hoặc gõ .\build_windows.bat). File này tìm MySQL trong Program Files, biên dịch btl_nhom9.exe, chép DLL cần thiết và tạo db.cnf nếu chưa có.
+b) Mở db.cnf bằng Notepad, điền user và password (nếu mật khẩu có ký tự # thì đặt trong dấu "...").
+c) Trong cmd tại thư mục bài: btl_nhom9.exe
+(Linux/WSL: make; /tmp/btl-nhom09/btl_nhom9 db.cnf)
 Quyền của tài khoản ứng dụng: SELECT và LOCK TABLES trên university_btl_nhom09.*; INSERT/UPDATE/DELETE trên teaches; INSERT/UPDATE trên teaching_quota; INSERT trên teaching_assignment_log. (LOCK TABLES cần cho SELECT ... FOR UPDATE.)
 Menu: 1 lớp chưa có giảng viên; 2 phân công; 3 lịch dạy; 4 đổi/huỷ; 5 tải giảng dạy; 6 định mức; 7 gợi ý giảng viên; 8 thống kê khoa; 0 thoát.
 

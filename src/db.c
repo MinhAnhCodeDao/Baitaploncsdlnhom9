@@ -57,7 +57,13 @@ MYSQL *connect_db(const char *cnf_path) {
         return NULL;
     }
 
-    mysql_options(conn, MYSQL_READ_DEFAULT_FILE, cnf_path);
+    /* Tren Windows, ten file khong kem thu muc se khong duoc tim o thu muc hien tai,
+       nen them "./" de libmysql doc dung file. */
+    char opt_path[1024];
+    snprintf(opt_path, sizeof(opt_path), "%s%s",
+             (strchr(cnf_path, '/') || strchr(cnf_path, '\\') || strchr(cnf_path, ':')) ? "" : "./",
+             cnf_path);
+    mysql_options(conn, MYSQL_READ_DEFAULT_FILE, opt_path);
     mysql_options(conn, MYSQL_READ_DEFAULT_GROUP, "client");
 
     if (!mysql_real_connect(conn, NULL, NULL, NULL, db_name, 0, NULL, 0)) {
