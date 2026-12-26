@@ -1,0 +1,11 @@
+T25 - Menu 1 - Hoc ky 'Abc'; khoa 'Khongco'
+Mong doi: Bao loi ro rang
+Kiem tra SQL/ket qua: bao loi ca hai
+Trang thai: PASS
+
+--- Output chuong trinh ---
+=== MENU 8: THONG KE TAI GIANG DAY THEO KHOA ===
+Nhap hoc ky (Fall/Spring/Summer/Winter): Hoc ky khong hop le (chi nhan Fall/Spring/Summer/Winter).
+
+=== MENU 1: LOP HOC PHAN CHUA CO GIANG VIEN ===
+Nhap hoc ky (Fall/Spring/Summer/Winter): Nhap nam hoc (1900-2100): Loc theo khoa (Enter = tat ca): Khong tim thay khoa 'Khongco'.

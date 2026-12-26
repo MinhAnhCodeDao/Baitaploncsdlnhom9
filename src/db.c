@@ -1,4 +1,4 @@
-#include "db.h"
+#include "app.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -196,7 +196,13 @@ int db_has_time_conflict(MYSQL *conn,
         "FROM teaches t "
         "JOIN section s ON t.course_id = s.course_id AND t.sec_id = s.sec_id "
         "              AND t.semester = s.semester AND t.year = s.year "
-        "WHERE t.ID = ? AND t.semester = ? AND t.year = ? AND s.time_slot_id = ? "
+        "WHERE t.ID = ? AND t.semester = ? AND t.year = ? "
+        "  AND (s.time_slot_id = ? OR EXISTS ( "
+        "        SELECT 1 FROM time_slot a "
+        "        JOIN time_slot b ON a.day = b.day "
+        "         AND a.start_hr * 60 + a.start_min < b.end_hr * 60 + b.end_min "
+        "         AND b.start_hr * 60 + b.start_min < a.end_hr * 60 + a.end_min "
+        "        WHERE a.time_slot_id = s.time_slot_id AND b.time_slot_id = ?)) "
         "LIMIT 1";
     MYSQL_STMT *stmt = mysql_stmt_init(conn);
     if (!stmt || mysql_stmt_prepare(stmt, sql, (unsigned long)strlen(sql)) != 0) {
@@ -209,12 +215,13 @@ int db_has_time_conflict(MYSQL *conn,
     unsigned long l_slot = (unsigned long)strlen(time_slot_id);
     int yr = year;
 
-    MYSQL_BIND p[4];
+    MYSQL_BIND p[5];
     memset(p, 0, sizeof(p));
     p[0].buffer_type = MYSQL_TYPE_STRING; p[0].buffer = (void *)instructor_id; p[0].buffer_length = l_id;   p[0].length = &l_id;
     p[1].buffer_type = MYSQL_TYPE_STRING; p[1].buffer = (void *)semester;      p[1].buffer_length = l_sem;  p[1].length = &l_sem;
     p[2].buffer_type = MYSQL_TYPE_LONG;   p[2].buffer = &yr;
     p[3].buffer_type = MYSQL_TYPE_STRING; p[3].buffer = (void *)time_slot_id;  p[3].buffer_length = l_slot; p[3].length = &l_slot;
+    p[4] = p[3];
 
     if (mysql_stmt_bind_param(stmt, p) != 0 || mysql_stmt_execute(stmt) != 0) {
         mysql_stmt_close(stmt);
@@ -346,6 +353,56 @@ int db_get_instructor_load_and_quota(MYSQL *conn,
     mysql_stmt_free_result(stmt);
     mysql_stmt_close(stmt);
     return ok;
+}
+
+/* Chay mot SELECT co 1 tham so chuoi. 1: co dong, 0: khong, -1: loi. */
+static int row_exists(MYSQL *conn, const char *sql, const char *value) {
+    MYSQL_STMT *stmt = mysql_stmt_init(conn);
+    if (!stmt || mysql_stmt_prepare(stmt, sql, (unsigned long)strlen(sql)) != 0) {
+        if (stmt) mysql_stmt_close(stmt);
+        return -1;
+    }
+    unsigned long len = (unsigned long)strlen(value);
+    MYSQL_BIND p[1];
+    memset(p, 0, sizeof(p));
+    p[0].buffer_type = MYSQL_TYPE_STRING;
+    p[0].buffer = (void *)value;
+    p[0].buffer_length = len;
+    p[0].length = &len;
+    if (mysql_stmt_bind_param(stmt, p) != 0 || mysql_stmt_execute(stmt) != 0 ||
+        mysql_stmt_store_result(stmt) != 0) {
+        mysql_stmt_close(stmt);
+        return -1;
+    }
+    int found = (mysql_stmt_num_rows(stmt) > 0) ? 1 : 0;
+    mysql_stmt_free_result(stmt);
+    mysql_stmt_close(stmt);
+    return found;
+}
+
+int db_department_exists(MYSQL *conn, const char *dept_name) {
+    return row_exists(conn, "SELECT 1 FROM department WHERE dept_name = ?", dept_name);
+}
+
+int db_lock_instructor(MYSQL *conn, const char *instructor_id) {
+    return row_exists(conn, "SELECT ID FROM instructor WHERE ID = ? FOR UPDATE", instructor_id);
+}
+
+int db_check_assignment(MYSQL *conn, const char *instructor_id,
+                        const char *semester, int year,
+                        const char *time_slot_id, int credits, AssignCheck *out) {
+    memset(out, 0, sizeof(*out));
+    int clash = db_has_time_conflict(conn, instructor_id, semester, year, time_slot_id,
+                                     out->clash_course, sizeof(out->clash_course),
+                                     out->clash_sec, sizeof(out->clash_sec));
+    if (clash < 0) return -1;
+    if (clash == 1) return 0;
+    if (db_get_instructor_load_and_quota(conn, instructor_id, semester, year,
+                                         &out->cur_sections, &out->cur_credits,
+                                         &out->max_sections, &out->max_credits) != 1) return -1;
+    out->over_quota = out->cur_sections + 1 > out->max_sections ||
+                      out->cur_credits + credits > out->max_credits;
+    return 1;
 }
 
 int db_insert_assignment_log(MYSQL *conn,

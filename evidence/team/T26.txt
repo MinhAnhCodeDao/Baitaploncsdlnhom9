@@ -1,0 +1,8 @@
+T26 - Menu 2 - Hai phien cung phan cong 1 GV vao 2 lop chong gio
+Mong doi: Phien sau bi tu choi
+Kiem tra SQL/ket qua: teaches 242=0
+Trang thai: PASS
+
+--- Output chuong trinh ---
+=== MENU 2: PHAN CONG GIANG VIEN VAO LOP ===
+Nhap ma giang vien (ID): Nhap ma hoc phan (course_id): Nhap ma nhom lop (sec_id): Nhap hoc ky (Fall/Spring/Summer/Winter): Nhap nam hoc (1900-2100): Du lieu vua thay doi hoac loi kiem tra, khong phan cong. Hay thu lai.

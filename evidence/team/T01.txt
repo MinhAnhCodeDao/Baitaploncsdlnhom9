@@ -1,0 +1,7 @@
+T01 - Menu - - Import SQL 01-05 tren schema moi, sinh vien 123
+Mong doi: 50/200/100/100/50 va 2000/200/30000/Wingb/13
+Kiem tra SQL/ket qua: 50/200/100/100/50; 2000/200/30000/Wingb/13
+Trang thai: PASS
+
+--- Output chuong trinh ---
+50/200/100/100/50; 2000/200/30000/Wingb/13

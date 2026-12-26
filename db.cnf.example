@@ -1,6 +1,6 @@
 [client]
 host=127.0.0.1
 port=3306
-user=root
-password=DIEN_MAT_KHAU_MYSQL_CUA_BAN_VAO_DAY
+user=your_group_user
+password=CHANGE_ME
 database=university_btl_nhom09

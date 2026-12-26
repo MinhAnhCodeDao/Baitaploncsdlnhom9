@@ -1,0 +1,9 @@
+T13 - Menu 6 - Dinh muc GV 74420 = 1 lop / 4 TC
+Mong doi: Luu 1/4
+Kiem tra SQL/ket qua: dinh muc=1/4
+Trang thai: PASS
+
+--- Output chuong trinh ---
+=== MENU 6: CAP NHAT DINH MUC GIANG VIEN ===
+Nhap ma giang vien (ID): Giang vien: Voronina (Physics)
+Nhap so lop toi da moi ky (1-20): Nhap so tin chi toi da moi ky (1-60): Ghi chu ly do (Enter de bo qua): THANH CONG: Da cap nhat dinh muc cho Voronina -> 1 lop / 4 tin chi.

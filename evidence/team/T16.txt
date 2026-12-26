@@ -1,0 +1,12 @@
+T16 - Menu - - File cau hinh khong ton tai
+Mong doi: Bao loi, thoat an toan
+Kiem tra SQL/ket qua: Bao loi va thoat
+Trang thai: PASS
+
+--- Output chuong trinh ---
+LOI: Khong tim thay file cau hinh 'khong_ton_tai.cnf'.
+Hay sao chep 'db.cnf.example' thanh 'db.cnf' va dien mat khau MySQL.
+
+Khong the khoi dong chuong trinh do loi ket noi CSDL.
+
+Nhan Enter de quay lai menu...

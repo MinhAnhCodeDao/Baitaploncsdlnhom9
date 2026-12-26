@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "group_id": "Nhom09",
+  "assignment_id": "[Mã đề]",
+  "assignment_title": "Quản lý phân công giảng viên",
+  "database_schema": "university_btl_nhom09",
+  "members": [
+    {
+      "student_id": "202513060",
+      "full_name": "Lê Minh Hiếu"
+    },
+    {
+      "student_id": "202513043",
+      "full_name": "Bùi Minh Anh"
+    },
+    {
+      "student_id": "202513064",
+      "full_name": "Trần Minh Hùng"
+    },
+    {
+      "student_id": "202513074",
+      "full_name": "Bùi Hữu Nguyên"
+    }
+  ]
+}

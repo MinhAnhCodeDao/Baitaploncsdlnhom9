@@ -1,0 +1,12 @@
+T14 - Menu 5 - Fall 2006, chi GV qua tai
+Mong doi: Co GV 74420, trang thai Qua tai
+Kiem tra SQL/ket qua: 74420 Voronina Physics 3/1 12/4 Qua tai
+Trang thai: PASS
+
+--- Output chuong trinh ---
+=== MENU 5: THONG KE TAI GIANG DAY & QUA TAI ===
+Nhap hoc ky (Fall/Spring/Summer/Winter): Nhap nam hoc (1900-2100): Loc theo khoa (Enter = tat ca): Chi hien GV qua tai? (1 = Co, 0 = Tat ca): 
+ID      Giang vien           Khoa              Lop/DM    TC/DM Trang thai  
+74420   Voronina             Physics            3/1     12/4   Qua tai     
+
+=> Tong cong: 1 giang vien.

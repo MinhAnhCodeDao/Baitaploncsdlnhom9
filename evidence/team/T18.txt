@@ -1,0 +1,61 @@
+T18 - Menu 2 - GV 36897 (slot C) vao 304-1 (slot H, chong gio)
+Mong doi: Menu 2 tu choi, Menu 7 khong goi y
+Kiem tra SQL/ket qua: teaches=0
+Trang thai: PASS
+
+--- Output chuong trinh ---
+=== MENU 2: PHAN CONG GIANG VIEN VAO LOP ===
+Nhap ma giang vien (ID): Nhap ma hoc phan (course_id): Nhap ma nhom lop (sec_id): Nhap hoc ky (Fall/Spring/Summer/Winter): Nhap nam hoc (1900-2100): TU CHOI: Trung lich khung gio 'H' voi lop 242-1 trong ky Fall 2009!
+
+=== MENU 7: GOI Y GIANG VIEN PHU HOP ===
+Nhap ma hoc phan (course_id): Nhap ma nhom lop (sec_id): Nhap hoc ky (Fall/Spring/Summer/Winter): Nhap nam hoc (1900-2100): So luong goi y toi da (1-50, mac dinh 10): 
+Lop can goi y: 304-1 (Music 2 New for your Instructor) | Khoa: Finance | 4 TC | Slot: H
+
+ID      Giang vien             Khoa                 Lop/DM    TC/DM
+14365   Lembr                  Accounting           0/3      0/9   
+15347   Bawa                   Athletics            0/3      0/9   
+16807   Yazdi                  Athletics            0/3      0/9   
+19368   Wieland                Pol. Sci.            0/3      0/9   
+22591   DAgostino              Psychology           0/3      0/9   
+25946   Liley                  Languages            0/3      0/9   
+28097   Kean                   English              0/3      0/9   
+28400   Atanassov              Statistics           0/3      0/9   
+31955   Moreira                Accounting           0/3      0/9   
+3199    Gustafsson             Elec. Eng.           0/3      0/9   
+34175   Bondi                  Comp. Sci.           0/3      0/9   
+35579   Soisalon-Soininen      Psychology           0/3      0/9   
+37687   Arias                  Statistics           0/3      0/9   
+4034    Murata                 Athletics            0/3      0/9   
+41930   Tung                   Athletics            0/3      0/9   
+4233    Luo                    English              0/3      0/9   
+42782   Vicentino              Elec. Eng.           0/3      0/9   
+48507   Lent                   Mech. Eng.           0/3      0/9   
+48570   Sarkar                 Pol. Sci.            0/3      0/9   
+50330   Shuming                Physics              0/3      0/9   
+50885   Konstantinides         Languages            0/3      0/9   
+52647   Bancilhon              Pol. Sci.            0/3      0/9   
+57180   Hau                    Accounting           0/3      0/9   
+58558   Dusserre               Marketing            0/3      0/9   
+59795   Desyl                  Languages            0/3      0/9   
+63395   McKinnon               Cybernetics          0/3      0/9   
+64871   Gutierrez              Statistics           0/3      0/9   
+65931   Pimenta                Cybernetics          0/3      0/9   
+72553   Yin                    English              0/3      0/9   
+73623   Sullivan               Elec. Eng.           0/3      0/9   
+74420   Voronina               Physics              0/1      0/4   
+74426   Kenje                  Marketing            0/3      0/9   
+78699   Pingr                  Statistics           0/3      0/9   
+79081   Ullman                 Accounting           0/3      0/9   
+79653   Levine                 Elec. Eng.           0/3      0/9   
+80759   Queiroz                Biology              0/3      0/9   
+81991   Valtchev               Biology              0/3      0/9   
+90376   Bietzk                 Cybernetics          0/3      0/9   
+90643   Choll                  Statistics           0/3      0/9   
+95030   Arinb                  Statistics           0/3      0/9   
+95709   Sakurai                English              0/3      0/9   
+96895   Mird                   Marketing            0/3      0/9   
+97302   Bertolino              Mech. Eng.           0/3      0/9   
+3335    Bourrier               Comp. Sci.           1/3      3/9   
+63287   Jaekel                 Athletics            1/3      3/9   
+77346   Mahmoud                Geology              1/3      3/9   
+99052   Dale                   Cybernetics          1/3      3/9

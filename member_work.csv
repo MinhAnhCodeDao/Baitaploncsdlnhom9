@@ -1,0 +1,9 @@
+﻿student_id,full_name,query_id,query_summary,sql_file,c_function,source_file,test_ids,evidence_files
+202513060,Lê Minh Hiếu,Q01,Lớp chưa có giảng viên,sql/06_test.sql,task1_unassigned_sections,src/assignment.c,T02;T04;T25,evidence/team/T02.txt;evidence/team/T04.txt;evidence/team/T25.txt
+202513060,Lê Minh Hiếu,Q02,Phân công giảng viên,sql/06_test.sql,task2_assign_instructor,src/assignment.c,T06;T07;T08;T09;T18;T22;T26,evidence/team/T06.txt;evidence/team/T07.txt;evidence/team/T08.txt;evidence/team/T09.txt;evidence/team/T18.txt;evidence/team/T22.txt;evidence/team/T26.txt
+202513043,Bùi Minh Anh,Q03,Lịch giảng dạy,sql/06_test.sql,task3_instructor_schedule,src/report.c,T10;T21,evidence/team/T10.txt;evidence/team/T21.txt
+202513043,Bùi Minh Anh,Q04,Đổi / huỷ phân công,sql/06_test.sql,task4_update_or_delete_assignment,src/assignment.c,T03;T11;T12;T17;T24,evidence/team/T03.txt;evidence/team/T11.txt;evidence/team/T12.txt;evidence/team/T17.txt;evidence/team/T24.txt
+202513064,Trần Minh Hùng,Q05,Thống kê tải giảng dạy,sql/06_test.sql,task5_teaching_load_stats,src/report.c,T14,evidence/team/T14.txt
+202513064,Trần Minh Hùng,Q06,Cập nhật định mức,sql/06_test.sql,task6_update_quota,src/quota.c,T13,evidence/team/T13.txt
+202513074,Bùi Hữu Nguyên,Q07,Gợi ý giảng viên,sql/06_test.sql,task7_suggest_instructors,src/quota.c,T05,evidence/team/T05.txt
+202513074,Bùi Hữu Nguyên,Q08,Thống kê theo khoa,sql/06_test.sql,task8_department_stats,src/report.c,T15;T23,evidence/team/T15.txt;evidence/team/T23.txt

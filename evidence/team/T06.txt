@@ -1,0 +1,9 @@
+T06 - Menu 2 - GV 74420 da co 3 lop, chon N
+Mong doi: Canh bao vuot dinh muc, khong ghi
+Kiem tra SQL/ket qua: teaches=0
+Trang thai: PASS
+
+--- Output chuong trinh ---
+=== MENU 2: PHAN CONG GIANG VIEN VAO LOP ===
+Nhap ma giang vien (ID): Nhap ma hoc phan (course_id): Nhap ma nhom lop (sec_id): Nhap hoc ky (Fall/Spring/Summer/Winter): Nhap nam hoc (1900-2100): CANH BAO: Phan cong se vuot dinh muc! Hien tai 3/3 lop, 12/9 TC (them 3 TC).
+Ban van muon tiep tuc phan cong? (Y/N): Da huy thao tac phan cong.

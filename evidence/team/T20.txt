@@ -1,0 +1,23 @@
+T20 - Menu - - Chay khong tham so, db.cnf o thu muc hien tai
+Mong doi: Ket noi duoc
+Kiem tra SQL/ket qua: ket noi duoc
+Trang thai: PASS
+
+--- Output chuong trinh ---
+Da ket noi thanh cong toi CSDL 'university_btl_nhom09_test'.
+
+==============================================
+   QUAN LY PHAN CONG GIANG VIEN (NHOM 9)
+==============================================
+ 1. [TV1] Lop hoc phan chua co giang vien
+ 2. [TV1] Phan cong giang vien vao lop
+ 3. [TV2] Xem lich giang day cua giang vien
+ 4. [TV2] Doi giang vien / Huy phan cong
+ 5. [TV3] Thong ke tai giang day & qua tai
+ 6. [TV3] Cap nhat dinh muc giang vien
+ 7. [TV4] Goi y giang vien phu hop cho lop
+ 8. [TV4] Thong ke tai giang day theo khoa
+ 0. Thoat chuong trinh
+----------------------------------------------
+Chon chuc nang (0-8): Dang dong ket noi MySQL. Tam biet!
+

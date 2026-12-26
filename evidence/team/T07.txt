@@ -1,0 +1,8 @@
+T07 - Menu 2 - Phan cong GV 14365 vao 867-1
+Mong doi: Them teaches va log ASSIGN
+Kiem tra SQL/ket qua: teaches=1, log ASSIGN=1
+Trang thai: PASS
+
+--- Output chuong trinh ---
+=== MENU 2: PHAN CONG GIANG VIEN VAO LOP ===
+Nhap ma giang vien (ID): Nhap ma hoc phan (course_id): Nhap ma nhom lop (sec_id): Nhap hoc ky (Fall/Spring/Summer/Winter): Nhap nam hoc (1900-2100): THANH CONG: Da phan cong GV Lembr (14365) day lop 867-1 (Fall 2006) va ghi log.

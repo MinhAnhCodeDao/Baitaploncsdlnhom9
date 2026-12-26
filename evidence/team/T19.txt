@@ -1,0 +1,7 @@
+T19 - Menu - - Het du lieu nhap (EOF)
+Mong doi: Thoat, khong lap vo han
+Kiem tra SQL/ket qua: thoat ma 0
+Trang thai: PASS
+
+--- Output chuong trinh ---
+thoat ma 0

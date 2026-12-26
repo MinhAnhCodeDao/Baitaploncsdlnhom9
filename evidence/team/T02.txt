@@ -1,0 +1,10 @@
+T02 - Menu 1 - Fall 2006, du lieu goc
+Mong doi: Khong co lop trong
+Kiem tra SQL/ket qua: 0 lop
+Trang thai: PASS
+
+--- Output chuong trinh ---
+=== MENU 1: LOP HOC PHAN CHUA CO GIANG VIEN ===
+Nhap hoc ky (Fall/Spring/Summer/Winter): Nhap nam hoc (1900-2100): Loc theo khoa (Enter = tat ca): 
+CourseID   Sec    Ten mon hoc                    Khoa            TC Toa nha      Phong  Slot  
+Khong co lop hoc phan nao chua duoc phan cong.

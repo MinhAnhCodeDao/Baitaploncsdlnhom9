@@ -1,0 +1,7 @@
+T27 - Menu - - DROP schema thu roi import lai SQL 01-05
+Mong doi: Khong loi, du lieu ve ban dau
+Kiem tra SQL/ket qua: khong loi, log=0
+Trang thai: PASS
+
+--- Output chuong trinh ---
+khong loi, log=0

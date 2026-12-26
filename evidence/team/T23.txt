@@ -1,0 +1,31 @@
+T23 - Menu 8 - Lop 239-1 co 2 giang vien
+Mong doi: Tin chi chi tinh 1 lan
+Kiem tra SQL/ket qua: 2 GV, 0 khoa lech
+Trang thai: PASS
+
+--- Output chuong trinh ---
+=== MENU 8: THONG KE TAI GIANG DAY THEO KHOA ===
+Nhap hoc ky (Fall/Spring/Summer/Winter): Nhap nam hoc (1900-2100): 
+Khoa                SoGV    LopMo    DaPC   ChuaPC  TongTC    TB/GV
+Accounting             4        0       0        0       0     0.00
+Astronomy              1        0       0        0       0     0.00
+Athletics              5        0       0        0       0     0.00
+Biology                2        0       0        0       0     0.00
+Civil Eng.             0        1       1        0       3     0.00
+Comp. Sci.             2        0       0        0       0     0.00
+Cybernetics            4        0       0        0       0     0.00
+Elec. Eng.             4        1       1        0       4     0.25
+English                4        0       0        0       0     0.00
+Finance                1        1       1        0       4     1.00
+Geology                1        0       0        0       0     0.00
+History                0        2       2        0       7     0.00
+Languages              3        0       0        0       0     0.00
+Marketing              4        0       0        0       0     0.00
+Math                   0        0       0        0       0     0.00
+Mech. Eng.             2        0       0        0       0     0.00
+Physics                2        3       3        0      12     1.50
+Pol. Sci.              3        0       0        0       0     0.00
+Psychology             2        0       0        0       0     0.00
+Statistics             6        0       0        0       0     0.00
+
+=> Tong so khoa: 20 | Tong lop chua phan cong toan truong: 0.

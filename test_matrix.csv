@@ -1,0 +1,28 @@
+﻿test_id,student_id,query_id,function_name,test_type,input_or_precondition,expected_result,actual_result,status,evidence_file
+T01,-,-,main,baseline,"Import SQL 01-05 tren schema moi, sinh vien 123",50/200/100/100/50 va 2000/200/30000/Wingb/13,50/200/100/100/50; 2000/200/30000/Wingb/13,PASS,evidence/team/T01.txt
+T02,202513060,Q01,task1_unassigned_sections,normal,"Fall 2006, du lieu goc",Khong co lop trong,0 lop,PASS,evidence/team/T02.txt
+T03,202513043,Q04,task4_update_or_delete_assignment,write,"Huy phan cong GV 22591, lop 867-1","Xoa 1 dong teaches, them log REMOVE","teaches=0, log REMOVE=1",PASS,evidence/team/T03.txt
+T04,202513060,Q01,task1_unassigned_sections,normal,Fall 2006 sau khi huy 867-1,Liet ke dung 1 lop (867),867-1,PASS,evidence/team/T04.txt
+T05,202513074,Q07,task7_suggest_instructors,search,"Goi y cho 867-1, Fall 2006, toi da 10","Toi da 10 GV, khong ai trung slot E","10 goi y, 0 trung slot",PASS,evidence/team/T05.txt
+T06,202513060,Q02,task2_assign_instructor,quota,"GV 74420 da co 3 lop, chon N","Canh bao vuot dinh muc, khong ghi",teaches=0,PASS,evidence/team/T06.txt
+T07,202513060,Q02,task2_assign_instructor,commit,Phan cong GV 14365 vao 867-1,Them teaches va log ASSIGN,"teaches=1, log ASSIGN=1",PASS,evidence/team/T07.txt
+T08,202513060,Q02,task2_assign_instructor,invalid,Phan cong trung lap,"Tu choi, khong them log","tu choi, log=2",PASS,evidence/team/T08.txt
+T09,202513060,Q02,task2_assign_instructor,conflict,GV 95709 (slot M) vao 959-1 (slot M),Tu choi do trung khung gio,teaches=0,PASS,evidence/team/T09.txt
+T10,202513043,Q03,task3_instructor_schedule,search,"GV 74420, Fall 2006","Du 3 mon 239, 376, 959","mon: 239, 376, 959",PASS,evidence/team/T10.txt
+T11,202513043,Q04,task4_update_or_delete_assignment,commit,Doi GV 14365 sang 15347,"teaches doi GV, co log REPLACE","cu=0, moi=1, log REPLACE=1",PASS,evidence/team/T11.txt
+T12,202513043,Q04,task4_update_or_delete_assignment,rollback,Trigger ep loi INSERT log khi huy,ROLLBACK: phan cong con nguyen,"teaches=1, log=3",PASS,evidence/team/T12.txt
+T13,202513064,Q06,task6_update_quota,write,Dinh muc GV 74420 = 1 lop / 4 TC,Luu 1/4,dinh muc=1/4,PASS,evidence/team/T13.txt
+T14,202513064,Q05,task5_teaching_load_stats,report,"Fall 2006, chi GV qua tai","Co GV 74420, trang thai Qua tai",74420 Voronina Physics 3/1 12/4 Qua tai,PASS,evidence/team/T14.txt
+T15,202513074,Q08,task8_department_stats,report,"Thong ke khoa, Fall 2006, co 1 lop trong",Moi khoa khop SQL,0 khoa lech,PASS,evidence/team/T15.txt
+T16,-,-,main,error,File cau hinh khong ton tai,"Bao loi, thoat an toan",Bao loi va thoat,PASS,evidence/team/T16.txt
+T17,202513043,Q04,task4_update_or_delete_assignment,quota,"Doi 15347 sang 74420 dang vuot dinh muc, chon N","Canh bao, khong doi","cu=1, moi=0",PASS,evidence/team/T17.txt
+T18,202513060,Q02,task2_assign_instructor,conflict,"GV 36897 (slot C) vao 304-1 (slot H, chong gio)","Menu 2 tu choi, Menu 7 khong goi y",teaches=0,PASS,evidence/team/T18.txt
+T19,-,-,main,error,Het du lieu nhap (EOF),"Thoat, khong lap vo han",thoat ma 0,PASS,evidence/team/T19.txt
+T20,-,-,main,normal,"Chay khong tham so, db.cnf o thu muc hien tai",Ket noi duoc,ket noi duoc,PASS,evidence/team/T20.txt
+T21,202513043,Q03,task3_instructor_schedule,report,"Lich GV 74420, Fall 2006","Thu M,W,F; slot chua co gio duoc ghi ro","thu: M,W,F",PASS,evidence/team/T21.txt
+T22,202513060,Q02,task2_assign_instructor,normal,Nhap hoc ky 'fall' (chu thuong),Luu thanh 'Fall',luu: Fall,PASS,evidence/team/T22.txt
+T23,202513074,Q08,task8_department_stats,report,Lop 239-1 co 2 giang vien,Tin chi chi tinh 1 lan,"2 GV, 0 khoa lech",PASS,evidence/team/T23.txt
+T24,202513043,Q04,task4_update_or_delete_assignment,invalid,Doi sang nguoi dang dong day chinh lop do,Bao da duoc phan cong,bao da duoc phan cong,PASS,evidence/team/T24.txt
+T25,202513060,Q01,task1_unassigned_sections,invalid,Hoc ky 'Abc'; khoa 'Khongco',Bao loi ro rang,bao loi ca hai,PASS,evidence/team/T25.txt
+T26,202513060,Q02,task2_assign_instructor,concurrency,Hai phien cung phan cong 1 GV vao 2 lop chong gio,Phien sau bi tu choi,teaches 242=0,PASS,evidence/team/T26.txt
+T27,-,-,main,baseline,DROP schema thu roi import lai SQL 01-05,"Khong loi, du lieu ve ban dau","khong loi, log=0",PASS,evidence/team/T27.txt

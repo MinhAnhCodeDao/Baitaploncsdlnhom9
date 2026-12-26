@@ -1,0 +1,12 @@
+T04 - Menu 1 - Fall 2006 sau khi huy 867-1
+Mong doi: Liet ke dung 1 lop (867)
+Kiem tra SQL/ket qua: 867-1
+Trang thai: PASS
+
+--- Output chuong trinh ---
+=== MENU 1: LOP HOC PHAN CHUA CO GIANG VIEN ===
+Nhap hoc ky (Fall/Spring/Summer/Winter): Nhap nam hoc (1900-2100): Loc theo khoa (Enter = tat ca): 
+CourseID   Sec    Ten mon hoc                    Khoa            TC Toa nha      Phong  Slot  
+867        1      The IBM 360 Architecture       History          3 Taylor       183    E     
+
+=> Tong cong: 1 lop chua co giang vien.

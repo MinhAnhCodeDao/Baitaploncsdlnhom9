@@ -1,0 +1,16 @@
+T10 - Menu 3 - GV 74420, Fall 2006
+Mong doi: Du 3 mon 239, 376, 959
+Kiem tra SQL/ket qua: mon: 239, 376, 959
+Trang thai: PASS
+
+--- Output chuong trinh ---
+=== MENU 3: LICH GIANG DAY CUA GIANG VIEN ===
+Nhap ID hoac mot phan ten giang vien: Loc hoc ky (Enter = tat ca): Loc nam hoc (0 = tat ca): 
+ID      Giang vien       Ky       Nam Course    Sec  Ten mon                Toa        Phong Thu Gio        
+74420   Voronina         Fall    2006 376       1    Cost Accounting        Power      717   -   chua co gio
+74420   Voronina         Fall    2006 959       1    Bacteriology           Saucon     180   -   chua co gio
+74420   Voronina         Fall    2006 239       1    The Music of the Ramon Taylor     183   M   11:00-11:50
+74420   Voronina         Fall    2006 239       1    The Music of the Ramon Taylor     183   W   11:00-11:50
+74420   Voronina         Fall    2006 239       1    The Music of the Ramon Taylor     183   F   11:00-11:50
+
+=> Tong cong: 5 buoi hoc.

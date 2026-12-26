@@ -1,11 +1,86 @@
+#include "app.h"
 #include <stdio.h>
-#include <mysql.h>
-#include "db.h"
-#include "ui.h"
-#include "member1.h"
-#include "member2.h"
-#include "member3.h"
-#include "member4.h"
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
+#include <ctype.h>
+
+void read_line(const char *prompt, char *buffer, size_t size) {
+    if (prompt) {
+        printf("%s", prompt);
+        fflush(stdout);
+    }
+    if (!fgets(buffer, (int)size, stdin)) {
+        buffer[0] = '\0';
+        return;
+    }
+    size_t len = strlen(buffer);
+    if (len > 0 && buffer[len - 1] == '\n') {
+        buffer[--len] = '\0';
+        if (len > 0 && buffer[len - 1] == '\r') buffer[--len] = '\0';
+    } else {
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF) {}
+    }
+}
+
+int read_int(const char *prompt, int *out_value) {
+    char buf[64];
+    read_line(prompt, buf, sizeof(buf));
+    if (buf[0] == '\0') return 0;
+
+    char *endptr = NULL;
+    errno = 0;
+    long val = strtol(buf, &endptr, 10);
+    if (errno != 0 || endptr == buf) return 0;
+    while (*endptr && isspace((unsigned char)*endptr)) endptr++;
+    if (*endptr != '\0') return 0;
+
+    *out_value = (int)val;
+    return 1;
+}
+
+int read_int_range(const char *prompt, int min_val, int max_val, int *out_value) {
+    int val = 0;
+    if (!read_int(prompt, &val)) return 0;
+    if (val < min_val || val > max_val) return 0;
+    *out_value = val;
+    return 1;
+}
+
+int confirm_yes_no(const char *prompt) {
+    char buf[16];
+    read_line(prompt, buf, sizeof(buf));
+    return (buf[0] == 'Y' || buf[0] == 'y');
+}
+
+static int same_ignore_case(const char *a, const char *b) {
+    while (*a && *b) {
+        if (tolower((unsigned char)*a) != tolower((unsigned char)*b)) return 0;
+        a++;
+        b++;
+    }
+    return *a == '\0' && *b == '\0';
+}
+
+int read_semester(const char *prompt, char *out, size_t size, int allow_empty) {
+    static const char *names[] = {"Fall", "Spring", "Summer", "Winter"};
+    read_line(prompt, out, size);
+    if (out[0] == '\0' && allow_empty) return 1;
+    for (int i = 0; i < 4; i++) {
+        if (same_ignore_case(out, names[i])) {
+            snprintf(out, size, "%s", names[i]);
+            return 1;
+        }
+    }
+    printf("Hoc ky khong hop le (chi nhan Fall/Spring/Summer/Winter).\n");
+    return 0;
+}
+
+void pause_screen(void) {
+    char dummy[8];
+    read_line("\nNhan Enter de quay lai menu...", dummy, sizeof(dummy));
+}
 
 static void print_menu(void) {
     printf("\n==============================================\n");
@@ -24,7 +99,7 @@ static void print_menu(void) {
 }
 
 int main(int argc, char *argv[]) {
-    const char *cnf_path = (argc >= 2) ? argv[1] : ".\\db.cnf";
+    const char *cnf_path = (argc >= 2) ? argv[1] : "db.cnf";
 
     MYSQL *conn = connect_db(cnf_path);
     if (!conn) {
@@ -35,8 +110,14 @@ int main(int argc, char *argv[]) {
 
     int choice = -1;
     while (1) {
+        if (feof(stdin) || ferror(stdin)) {
+            printf("\nHet du lieu nhap, thoat chuong trinh.\n");
+            mysql_close(conn);
+            return 0;
+        }
         print_menu();
         if (!read_int_range("Chon chuc nang (0-8): ", 0, 8, &choice)) {
+            if (feof(stdin) || ferror(stdin)) continue;
             printf("Lua chon khong hop le! Vui long nhap so tu 0 den 8.\n");
             continue;
         }

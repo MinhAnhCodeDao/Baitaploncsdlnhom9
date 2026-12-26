@@ -1,0 +1,10 @@
+T11 - Menu 4 - Doi GV 14365 sang 15347
+Mong doi: teaches doi GV, co log REPLACE
+Kiem tra SQL/ket qua: cu=0, moi=1, log REPLACE=1
+Trang thai: PASS
+
+--- Output chuong trinh ---
+=== MENU 4: DOI GIANG VIEN / HUY PHAN CONG ===
+1. Doi giang vien phu trach
+2. Huy phan cong
+Chon thao tac (1-2): Nhap ID giang vien hien tai: Nhap ma hoc phan (course_id): Nhap ma nhom lop (sec_id): Nhap hoc ky (Fall/Spring/Summer/Winter): Nhap nam hoc (1900-2100): Nhap ID giang vien MOI: Ban co chac chan muon DOI giang vien? (Y/N): THANH CONG: Da doi sang GV Bawa (15347) va ghi log.
